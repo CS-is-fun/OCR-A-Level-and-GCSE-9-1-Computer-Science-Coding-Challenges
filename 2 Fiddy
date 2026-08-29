@@ -1,5 +1,5 @@
-coins = [5,2,1] #Inputting coins into to a list to search through later
-target = 5 #displayed in "pennies" so we can display in integer values to avoid any possible errors when utilising float numbers
+coins = [200,100,50,20,5,2,1] #Inputting coins into to a list to search through later
+target = 250 #displayed in "pennies" so we can display in integer values to avoid any possible errors when utilising float numbers
 combination = [] #assigning a variable 
 solutions = [] #assigning a variable 
 
