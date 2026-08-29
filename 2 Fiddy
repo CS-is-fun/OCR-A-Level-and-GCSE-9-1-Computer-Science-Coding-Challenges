@@ -1,0 +1,26 @@
+coins = [5,2,1] #Inputting coins into to a list to search through later
+target = 5 #displayed in "pennies" so we can display in integer values to avoid any possible errors when utilising float numbers
+combination = [] #assigning a variable 
+solutions = [] #assigning a variable 
+
+
+def find_combinations(remaining, start_index, combination, solutions): #defining a function
+    if remaining == 0: #if the variable "remaining" is equal too zero
+        solutions.append(combination.copy()) #make a copy of the data stored in the combination list and proceed to append it into the solution list
+        print(solutions[-1]) #negative indexing, to be able to find the last value of the list
+        return #this breaks the current "path" it is on so it can try a new combination
+    #end if
+    if remaining < 0: # if remaining is less than 0
+        return #this breaks the current "path" it is on so it can try a new combination as you can thave a negative remainder
+    #endif
+    for i in range(start_index, len(coins)): #The start index is the index of where we want our search to start, len() is utilised to give the last index of the list
+         if coins[i] <= remaining: #if the current position of i in the list is greater than or equal to the remainder
+                    combination.append(coins[i]) #append the coin value into the combination list
+                    find_combinations(remaining - coins[i], i, combination, solutions)  #recalling the functions to repeat until we find all possible combinations
+                    combination.pop(-1) #Used to delete an element at the last position of the list, allowing the programme to backtrack and use a different coin value     
+          #end if 
+    #next i
+
+
+
+find_combinations(target, 0, [], []) # recalling the function
