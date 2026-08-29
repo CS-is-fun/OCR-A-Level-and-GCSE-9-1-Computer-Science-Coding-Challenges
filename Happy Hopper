@@ -1,0 +1,38 @@
+from ast import Not #import not from ast module
+
+User_List = [] #stores all the numbers enteredby the user
+numbers = 1 #assigning  avariable
+
+def List_Of_Numbers(numbers): #defining a function
+    while numbers != "X" and numbers != "x": #creates a loop incase an invalid input is entered so it can restart 
+        numbers = input("Is your number a happy hopper? Well lets check and see(enter one number at a time, 'X' to stop): ") #continues to afk for numbers until "X" is entered
+        if numbers == "x" or numbers == "X": 
+            break #acts as a breakpoint
+        try: #tries to convet userinput to integer
+            numbers = int(numbers)
+            User_List.append(numbers)
+        except ValueError: #if it fails, exceptprevets the program from being broken, increasing robustness
+            print("Invalid input. Please enter an integer")
+
+def Happy_Hopper(User_List): #defining a function
+    differences = [] #stores the absolute difference between numbers adjacent to each other in a list
+    if len(User_List) == 0: #the list cant be empty so we check if it is
+        print("You must enter at least one integer.") # the code is edpected to fail here and closes once it proves the list is empty
+        return
+    Happy = True 
+    n = len(User_List) #length of list, so the amount of adjacent numbers is one lesss than the length of the list
+    for i in range(n-1): #repeat for n-1 amount of times
+        difference = abs(User_List[i] - User_List[i + 1]) #abs() removesthe symbols "-" so it finds the base subtraction 
+        differences.append(difference) #append the difference in a list
+    for i in range(1,n):
+        if i not in differences: #checks if the required distance is in the list
+            Happy = False
+
+    if Happy == False:
+        print("The list displayed" , User_List , "is not a happy hopper :( ")
+    else:
+        print("The list displayed"  ,User_List ,  "is a happy hopper, well done!")
+            
+            
+List_Of_Numbers(1)  #calling functions
+Happy_Hopper(User_List)
