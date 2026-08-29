@@ -1,4 +1,4 @@
-coins = [200,100,50,20,5,2,1] #Inputting coins into to a list to search through later
+coins = [200,100.50,20,5,2,1] #Inputting coins into to a list to search through later
 target = 250 #displayed in "pennies" so we can display in integer values to avoid any possible errors when utilising float numbers
 combination = [] #assigning a variable 
 solutions = [] #assigning a variable 
@@ -11,10 +11,10 @@ def find_combinations(remaining, start_index, combination, solutions): #defining
         return #this breaks the current "path" it is on so it can try a new combination
     #end if
     if remaining < 0: # if remaining is less than 0
-        return #this breaks the current "path" it is on so it can try a new combination as you can thave a negative remainder
+        return #this breaks the current "path" it is on so it can try a new combination as you can't have a negative remainder
     #endif
-    for i in range(start_index, len(coins)): #The start index is the index of where we want our search to start, len() is utilised to give the last index of the list
-         if coins[i] <= remaining: #if the current position of i in the list is greater than or equal to the remainder
+    for i in range(start_index, len(coins)): # range() allows the program to start iterating from the index value of the start_index len(coins) provides the number of elements so the loop stops at the end of the list.
+         if coins[i] <= remaining: #Only continue if the value of the current coin is less than or equal to the amount still required.
                     combination.append(coins[i]) #append the coin value into the combination list
                     find_combinations(remaining - coins[i], i, combination, solutions)  #recalling the functions to repeat until we find all possible combinations
                     combination.pop(-1) #Used to delete an element at the last position of the list, allowing the programme to backtrack and use a different coin value     
